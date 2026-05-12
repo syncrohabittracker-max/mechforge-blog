@@ -1,85 +1,37 @@
 import React, { useState } from 'react';
+import blogPostsData from './data/posts.json';
 import { 
   Settings, 
-  Factory, 
   Cpu, 
+  Factory, 
+  Wrench, 
+  Gauge, 
   ChevronRight, 
   Search, 
   Menu, 
   X, 
   ArrowLeft, 
   Clock, 
-  User, 
-  Wrench,
-  Gauge
+  User 
 } from 'lucide-react';
 
 // --- MOCK DATA ---
 const categories = ["All", "Machining", "Automation", "Materials", "Design"];
 
-const blogPosts = [
-  {
-    id: 1,
-    title: "The Evolution of 5-Axis CNC Machining",
-    excerpt: "How modern 5-axis machines are reducing setup times, eliminating complex fixtures, and increasing precision in aerospace manufacturing.",
-    content: "Computer Numerical Control (CNC) machining has been the backbone of modern manufacturing for decades. However, the leap from standard 3-axis to 5-axis machining represents a paradigm shift in how we approach complex geometries.\n\nIn a traditional 3-axis machine, the cutting tool moves across the X, Y, and Z linear axes. While effective for simple parts, creating complex curves or undercuts requires multiple setups, increasing the risk of human error and extending production time.\n\n5-axis machines introduce two additional rotary axes (A and B). This allows the cutting tool to approach the workpiece from almost any angle. The immediate benefit is the 'Done-in-One' capability. By machining five sides of a part in a single setup, manufacturers drastically reduce lead times. \n\nFurthermore, using shorter cutting tools becomes possible since the head can tilt to avoid collisions. This reduces tool deflection, leading to superior surface finishes and extended tool life. As aerospace and medical industries demand increasingly complex, lightweight parts, 5-axis machining is no longer a luxury; it's a necessity.",
-    category: "Machining",
-    author: "Sarah Jenkins",
-    date: "May 10, 2026",
-    readTime: "5 min read",
-    gradient: "from-slate-800 to-slate-600",
-    icon: <Settings className="w-12 h-12 text-white/50" />
-  },
-  {
-    id: 2,
-    title: "Predictive Maintenance: IoT on the Factory Floor",
-    excerpt: "Moving from reactive repairs to proactive maintenance using sensor networks and machine learning algorithms.",
-    content: "The days of running machines until they break (run-to-failure) or performing maintenance on rigid schedules (preventive) are fading. Enter Predictive Maintenance (PdM), powered by the Industrial Internet of Things (IIoT).\n\nBy attaching sensors to critical equipment—measuring vibration, temperature, acoustic emissions, and oil particulate levels—manufacturers gather real-time data on machine health. This data is fed into machine learning models that can identify microscopic anomalies long before a human operator would notice a problem.\n\nFor example, a slight increase in the vibration frequency of a spindle bearing might indicate microscopic wear. The system flags this, allowing the maintenance team to order a replacement part and schedule the repair during a planned changeover, rather than suffering an unexpected breakdown in the middle of a high-priority run.\n\nThe ROI is significant: reduced downtime, lower spare parts inventory, and an extension of the machine's overall lifecycle.",
-    category: "Automation",
-    author: "David Chen",
-    date: "May 08, 2026",
-    readTime: "7 min read",
-    gradient: "from-blue-900 to-indigo-800",
-    icon: <Cpu className="w-12 h-12 text-white/50" />
-  },
-  {
-    id: 3,
-    title: "Advanced Titanium Alloys in Aerospace",
-    excerpt: "Exploring the properties of Ti-6Al-4V and emerging beta alloys for high-stress, low-weight applications.",
-    content: "Titanium has long been the darling of the aerospace industry, offering a stellar strength-to-weight ratio and exceptional corrosion resistance. The workhorse alloy, Ti-6Al-4V (Grade 5), accounts for over 50% of total titanium usage globally.\n\nHowever, the push for even more efficient aircraft is driving research into new titanium formulations, particularly Beta and Near-Beta alloys. These alloys retain a body-centered cubic (BCC) crystal structure at room temperature, making them highly cold-formable and heat-treatable to extremely high strengths.\n\nMachining these super-alloys presents unique challenges. Titanium has low thermal conductivity, meaning the heat generated during cutting transfers into the tool rather than the chip. This requires specialized tooling geometry, high-pressure coolant systems, and rigid machine setups to prevent catastrophic tool failure.\n\nAs additive manufacturing (3D printing) matures, we are also seeing exciting developments in printing complex titanium geometries that were previously impossible or too wasteful to machine from solid billets.",
-    category: "Materials",
-    author: "Dr. Elena Rostova",
-    date: "May 05, 2026",
-    readTime: "6 min read",
-    gradient: "from-orange-700 to-red-800",
-    icon: <Factory className="w-12 h-12 text-white/50" />
-  },
-  {
-    id: 4,
-    title: "DFM: Designing for Manufacturability",
-    excerpt: "Bridging the gap between the engineering design team and the shop floor machinists.",
-    content: "A beautiful CAD model is useless if it cannot be efficiently manufactured. Design for Manufacturability (DFM) is the engineering practice of designing products in such a way that they are easy to manufacture.\n\nKey DFM principles include:\n\n1. Minimizing Part Count: Combine parts where possible to reduce assembly time and tolerance stack-up issues.\n2. Standardizing Features: Use standard hole sizes, thread pitches, and radii to avoid the need for custom tooling.\n3. Understanding Machine Limits: Don't design a square inside corner if it's going to be milled; end mills are round and leave a radius. \n4. Optimizing Tolerances: Tight tolerances drive up cost exponentially. Only use them where functionally absolutely necessary.\n\nBy involving manufacturing engineers early in the design phase, companies can reduce production costs by up to 30% and significantly shorten their time-to-market.",
-    category: "Design",
-    author: "Marcus Vance",
-    date: "May 02, 2026",
-    readTime: "4 min read",
-    gradient: "from-stone-700 to-stone-900",
-    icon: <Wrench className="w-12 h-12 text-white/50" />
-  },
-  {
-    id: 5,
-    title: "The Rise of Cobots in Assembly Lines",
-    excerpt: "How collaborative robots are working safely alongside human operators to boost productivity.",
-    content: "Traditional industrial robots are powerful, fast, and dangerous, requiring heavy safety fencing to protect human workers. Collaborative Robots, or 'Cobots', are changing this dynamic entirely.\n\nEquipped with advanced force-torque sensors and rounded edges, cobots are designed to stop immediately if they encounter unexpected resistance (like bumping into a human arm). This allows them to work uncaged directly alongside operators.\n\nIn manufacturing, cobots excel at the 'dull, dirty, and dangerous' tasks. They can handle machine tending (loading and unloading CNC machines), repetitive pick-and-place operations, and basic quality inspection. This frees up human workers to focus on complex problem-solving, custom assembly, and programming.\n\nThe programming itself has also been revolutionized. Many modern cobots can be 'taught' a task simply by a human physically guiding the robot arm through the desired motion path, drastically lowering the barrier to entry for smaller job shops.",
-    category: "Automation",
-    author: "David Chen",
-    date: "Apr 28, 2026",
-    readTime: "6 min read",
-    gradient: "from-teal-800 to-emerald-900",
-    icon: <Gauge className="w-12 h-12 text-white/50" />
-  }
-];
+// 1. Define the Map FIRST
+const iconMap = {
+  Settings: <Settings className="w-12 h-12 text-white/50" />,
+  Factory: <Factory className="w-12 h-12 text-white/50" />,
+  Cpu: <Cpu className="w-12 h-12 text-white/50" />,
+  Wrench: <Wrench className="w-12 h-12 text-white/50" />,
+  Gauge: <Gauge className="w-12 h-12 text-white/50" />
+};
 
+// 2. Now create the blogPosts array using that map
+const blogPosts = blogPostsData.map(post => ({
+  ...post,
+  icon: iconMap[post.iconName] || <Settings className="w-12 h-12 text-white/50" />
+}))
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
